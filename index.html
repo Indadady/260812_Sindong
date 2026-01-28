@@ -1,31 +1,27 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <!-- 🚨 Google Analytics (GA4) - Tourmaker 통합 관리 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-JLH9GD9SVR');
-    </script>
-    <!-- // Google Analytics 끝 -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 Walking Memories: 스마트 가이드북</title>
+    <title>2026 신동 다함께돌봄센터: Walking Memories</title>
+    
+    <!-- 🚨 카카오톡/SNS 공유 시 썸네일 이미지 설정 -->
+    <meta property="og:title" content="Walking Memories: 기억을 걷다">
+    <meta property="og:description" content="신동 다함께돌봄센터 2026 보훈 평화 탐방 캠프 가이드북">
+    <meta property="og:image" content="https://cdn.pixabay.com/photo/2019/08/11/13/29/pinwheels-4398864_1280.jpg">
+    <meta property="og:url" content="https://tourmaker.kr">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <style>
         body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; color: #1e293b; }
         
-        /* Hero Background - Peace & Nature Theme */
+        /* Hero Background - Paju Imjingak Theme */
         .hero-bg-peace { 
-            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(20, 83, 45, 0.7)), url('https://cdn.pixabay.com/photo/2020/03/30/15/22/imjingak-4984281_1280.jpg');
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(30, 58, 138, 0.7)), url('https://cdn.pixabay.com/photo/2019/08/11/13/29/pinwheels-4398864_1280.jpg');
             background-size: cover;
             background-position: center;
         } 
@@ -45,7 +41,7 @@
         .hover-zoom { transition: transform 0.3s ease; }
         .hover-zoom:hover { transform: scale(1.02); }
 
-        /* Play Button Overlay for Thumbnails */
+        /* Play Button Overlay */
         .play-overlay {
             background: rgba(0, 0, 0, 0.4);
             transition: all 0.3s;
@@ -60,16 +56,20 @@
             transform: scale(1.2);
         }
 
-        /* Yellow Note Pad Style */
+        /* Note Pad Style */
         .notepad {
             background-color: #fef9c3;
             background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
             background-size: 100% 2rem;
             line-height: 2rem;
-            border-left: 4px solid #ef4444;
+            font-family: 'Noto Sans KR', sans-serif;
+            border-left: 4px solid #059669;
             box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
         }
-        .notepad:focus { outline: none; background-color: #fef08a; }
+        .notepad:focus {
+            outline: none;
+            background-color: #fef08a;
+        }
     </style>
 </head>
 <body class="antialiased bg-slate-50">
@@ -81,7 +81,6 @@
                 <!-- Tourmaker Logo & D-Day -->
                 <div class="flex-shrink-0 flex items-center gap-3">
                     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Logo" class="h-8 w-auto">
-                    <!-- D-Day Counter Badge -->
                     <div id="d-day-badge" class="bg-emerald-600 text-white text-xs font-bold px-2 py-1 rounded-full shadow-md animate-pulse">
                         Calculating...
                     </div>
@@ -95,11 +94,10 @@
                 <!-- Desktop Nav -->
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4 text-sm font-medium">
-                        <a href="#home"        class="nav-link px-3 py-2 border-b-2 border-transparent active">홈</a>
-                        <a href="#highlight"   class="nav-link px-3 py-2 border-b-2 border-transparent">핵심탐방</a>
-                        <a href="#preview"     class="nav-link px-3 py-2 border-b-2 border-transparent">미리보기</a>
-                        <a href="#timeline"    class="nav-link px-3 py-2 border-b-2 border-transparent">일정표</a>
-                        <a href="#pretravel"   class="nav-link px-3 py-2 border-b-2 border-transparent text-blue-600 font-bold">준비/안전</a>
+                        <a href="#home"        class="nav-link px-3 py-2 border-b-2 border-transparent active">소개</a>
+                        <a href="#highlight"   class="nav-link px-3 py-2 border-b-2 border-transparent">핵심 탐방</a>
+                        <a href="#spots"       class="nav-link px-3 py-2 border-b-2 border-transparent">탐방지 영상</a>
+                        <a href="#timeline"    class="nav-link px-3 py-2 border-b-2 border-transparent">상세 일정</a>
                         <a href="#mynote"      class="nav-link px-3 py-2 border-b-2 border-transparent text-yellow-600 font-bold"><i class="fa-solid fa-pen-to-square"></i> MY 노트</a>
                     </div>
                 </div>
@@ -110,9 +108,8 @@
             <div class="flex px-4 py-2 space-x-4 text-xs font-medium text-slate-600">
                 <a href="#home" class="block">홈</a>
                 <a href="#highlight" class="block">핵심</a>
-                <a href="#preview" class="block">영상</a>
+                <a href="#spots" class="block">영상</a>
                 <a href="#timeline" class="block">일정</a>
-                <a href="#pretravel" class="block text-blue-600 font-bold">준비</a>
                 <a href="#mynote" class="block text-yellow-600 font-bold">★MY노트</a>
             </div>
         </div>
@@ -120,33 +117,29 @@
 
     <main>
         <!-- Hero Section -->
-        <section id="home" class="hero-bg-peace text-white text-center flex items-center justify-center min-h-[85vh] relative">
-            <div class="absolute inset-0 bg-black/30"></div>
+        <section id="home" class="hero-bg-peace text-white text-center flex items-center justify-center min-h-[80vh] relative">
             <div class="container mx-auto px-4 z-10">
-                <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full mb-4 border border-white/30">
-                    <span class="text-yellow-300 font-bold tracking-wide">신동 다함께돌봄센터</span>
-                </div>
-                <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight drop-shadow-lg">
-                    Walking Memories<br>
-                    <span class="text-emerald-400">기억을 걷다</span>
+                <p class="text-lg md:text-xl font-semibold text-emerald-400 mb-2">신동 다함께돌봄센터 2026 보훈 평화 탐방 캠프</p>
+                <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight drop-shadow-lg">
+                    Walking Memories<br>기억을 걷다
                 </h1>
-                <p class="text-xl md:text-2xl font-medium text-gray-200 mb-8">
-                    보훈 평화 탐방 캠프 & 액티비티
-                </p>
                 
-                <div class="mt-4 max-w-2xl mx-auto bg-slate-900/60 backdrop-blur-sm p-6 rounded-xl border border-slate-600">
-                    <p class="text-lg text-slate-100">
-                        <span class="text-emerald-400 font-bold">파주 DMZ</span>의 평화, <span class="text-emerald-400 font-bold">서울</span>의 역사,<br>
-                        그리고 <span class="text-yellow-400 font-bold">하남 스몹</span>의 짜릿한 활력 충전까지!
+                <div class="mt-4 max-w-3xl mx-auto bg-slate-900/60 backdrop-blur-sm p-6 rounded-xl border border-slate-700">
+                    <h2 class="text-2xl font-bold mb-3">평화와 역사의 현장, 그리고 활력</h2>
+                    <p class="text-lg text-slate-200">
+                        <span class="text-emerald-400 font-bold">임진각 DMZ</span>의 평화, 
+                        <span class="text-white font-bold">현충원 & 형무소</span>의 역사, 
+                        <span class="text-blue-300 font-bold">하남 스몹</span>의 액티비티가<br>
+                        어우러진 특별한 2박 3일의 여정
                     </p>
                 </div>
                 
                 <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 text-lg font-bold">
-                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-lg flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-calendar-check text-yellow-400"></i> 2026.08.12 (수) ~ 08.14 (금)
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">
+                        🗓️ 2026. 08. 12 (수) ~ 14 (금)
                     </div>
-                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-lg flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-map-location-dot text-yellow-400"></i> 파주 ∙ 서울 ∙ 하남
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-lg">
+                        📍 파주 / 서울 / 하남
                     </div>
                 </div>
             </div>
@@ -156,116 +149,152 @@
         <section id="highlight" class="py-20 bg-white">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-16">
-                    <span class="text-emerald-600 font-bold tracking-wider uppercase">Program Highlights</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2">이번 캠프의 3가지 테마</h2>
+                    <span class="text-emerald-600 font-bold tracking-wider uppercase">Key Highlights</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Walking Memories 3대 핵심 테마</h2>
                 </div>
                 <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
                       <!-- Card 1 -->
-                      <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col items-center text-center">
-                        <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">🕊️</div>
-                        <h3 class="text-2xl font-bold mb-3 text-slate-800">평화의 시작 (파주)</h3>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            임진각 평화누리공원과 DMZ 철책선 탐방을 통해<br>분단의 현장을 직접 체험하고 평화의 소중함을 배웁니다.
+                      <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                        <div class="bg-emerald-100 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">🕊️</div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">Peace (평화)</h3>
+                        <p class="text-slate-600 flex-grow mb-4">
+                            분단의 현장에서 평화의 소중함을 되새깁니다. <strong>임진각 평화누리공원</strong>과 <strong>DMZ 철책선 탐방</strong>을 통해 역사의 현장을 직접 걷습니다.
                         </p>
-                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border w-full text-left">
-                            <li>✔️ 바람개비 언덕 미션 활동</li>
-                            <li>✔️ DMZ 철책선 현장 해설</li>
+                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border">
+                            <li>✔️ 임진각 평화누리공원 바람개비 언덕</li>
+                            <li>✔️ DMZ 철책선 탐방 및 해설</li>
                         </ul>
                     </div>
                     <!-- Card 2 -->
-                    <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col items-center text-center">
-                        <div class="bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">🇰🇷</div>
-                        <h3 class="text-2xl font-bold mb-3 text-slate-800">역사의 울림 (서울)</h3>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            국립서울현충원 참배와 서대문형무소, 전쟁기념관 탐방으로<br>순국선열의 희생을 기억하고 보훈 의식을 고취합니다.
+                    <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col">
+                        <div class="bg-slate-200 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">🇰🇷</div>
+                        <h3 class="text-2xl font-bold mb-3 text-slate-800">History (역사)</h3>
+                        <p class="text-slate-600 flex-grow mb-4">
+                            순국선열의 희생을 기리고 독립운동가의 발자취를 찾습니다. <strong>국립서울현충원</strong> 참배와 <strong>서대문형무소 역사관</strong> 미션 활동이 진행됩니다.
                         </p>
-                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border w-full text-left">
-                            <li>✔️ 국립서울현충원 묘역 정화 봉사</li>
-                            <li>✔️ 독립운동가 발자취 찾기 미션</li>
+                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border">
+                            <li>✔️ 국립서울현충원 참배 및 묘역 정화</li>
+                            <li>✔️ 서대문형무소 & 전쟁기념관 탐방</li>
                         </ul>
                     </div>
                     <!-- Card 3 -->
-                    <div class="bg-slate-50 border border-slate-100 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col items-center text-center">
-                        <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">⚡</div>
-                        <h3 class="text-2xl font-bold mb-3 text-slate-800">활력 충전 (하남)</h3>
-                        <p class="text-slate-600 mb-4 leading-relaxed">
-                            하남 스타필드 '스몹(스포츠 몬스터)'에서<br>다양한 실내 액티비티를 즐기며 친구들과 즐거운 추억을 쌓습니다.
+                    <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow flex flex-col relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-3xl opacity-20 -mr-16 -mt-16"></div>
+                        <div class="bg-slate-700 w-14 h-14 rounded-full flex items-center justify-center mb-6 text-2xl">⚡</div>
+                        <h3 class="text-2xl font-bold mb-3">Vitality (활력)</h3>
+                        <p class="text-slate-300 flex-grow mb-4">
+                            역사 탐방 후에는 에너지를 충전합니다. 국내 최대 규모의 스포츠 테마파크 <strong>하남 스타필드 스몹(Smob)</strong>에서 신나게 뜁니다.
                         </p>
-                        <ul class="text-sm space-y-2 text-slate-700 font-medium bg-white p-4 rounded-lg border w-full text-left">
-                            <li>✔️ 스포츠 몬스터 액티비티 체험</li>
-                            <li>✔️ 스타필드 문화 체험</li>
+                        <ul class="text-sm space-y-2 text-slate-200 font-medium bg-slate-800 p-4 rounded-lg border border-slate-600">
+                            <li>✔️ 하남 스타필드 '스몹' (구 스포츠몬스터)</li>
+                            <li>✔️ 다양한 실내 액티비티 체험</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Preview Section (Video Curation) -->
-        <section id="preview" class="py-20 bg-slate-50 border-t">
+        <!-- Video Spots Section -->
+        <section id="spots" class="py-20 bg-slate-50 border-t">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-12">
-                    <span class="text-blue-600 font-bold tracking-wider uppercase">Preview</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2">미리 만나는 현장</h2>
-                    <p class="text-slate-500 mt-2">평화의 현장부터 짜릿한 액티비티까지</p>
+                    <span class="text-blue-600 font-bold tracking-wider uppercase">Video Preview</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">미리보는 탐방지</h2>
+                    <p class="text-slate-500 mt-2">영상으로 만나는 현장의 생생함</p>
                 </div>
                 
-                <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-                    <!-- Video 1: Imjingak -->
-                    <div class="bg-white p-3 rounded-2xl shadow-md border border-slate-200">
-                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'p75bH7bAkUM')">
-                            <img src="https://img.youtube.com/vi/p75bH7bAkUM/maxresdefault.jpg" alt="Imjingak Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
-                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
-                                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
-                                    <span class="text-white text-2xl ml-1">▶</span>
-                                </div>
-                            </div>
-                            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
-                                <p class="text-white font-bold text-lg">임진각 평화누리공원</p>
+                <div class="max-w-6xl mx-auto space-y-20">
+                    <!-- Spot 1: Paju Imjingak -->
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 lg:order-1">
+                            <div class="inline-block bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm font-bold mb-4">Paju DMZ</div>
+                            <h3 class="text-3xl font-bold text-slate-900 mb-6">임진각 평화누리 <span class="text-lg font-normal text-gray-500">| 평화의 바람</span></h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                분단의 아픔을 딛고 평화를 염원하는 공간입니다. 바람개비 언덕에서 불어오는 바람을 맞으며, 평화의 소중함을 다시 한번 생각해보는 시간을 갖습니다.
+                            </p>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="font-bold mb-2">💡 미션 활동</h4>
+                                <p class="text-sm text-slate-600">바람개비 언덕 인증샷 & 평화 메시지 작성</p>
                             </div>
                         </div>
-                        <div class="mt-3 px-1">
-                            <h4 class="font-bold text-slate-800">DAY 1: 평화의 시작</h4>
-                            <p class="text-xs text-slate-500">바람개비 언덕과 평화의 종</p>
+                        <div class="order-1 lg:order-2">
+                            <!-- YouTube Video Wrapper -->
+                            <div class="bg-white p-3 rounded-2xl shadow-xl border border-slate-200">
+                                <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'BRtksptnLbw')">
+                                    <img src="https://img.youtube.com/vi/BRtksptnLbw/maxresdefault.jpg" alt="Paju Imjingak Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                        <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                            <span class="text-white text-4xl ml-2">▶</span>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent">
+                                        <p class="text-white font-bold text-xl">PAJU: Imjingak & DMZ</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Video 2: Seodaemun Prison -->
-                    <div class="bg-white p-3 rounded-2xl shadow-md border border-slate-200">
-                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'pKpQB8jATkE')">
-                            <img src="https://img.youtube.com/vi/pKpQB8jATkE/maxresdefault.jpg" alt="Seodaemun Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
-                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
-                                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
-                                    <span class="text-white text-2xl ml-1">▶</span>
+                    <!-- Spot 2: Seoul History -->
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-1">
+                            <div class="bg-white p-3 rounded-2xl shadow-xl border border-slate-200">
+                                <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'Qoz_RCgQCOE')">
+                                    <img src="https://img.youtube.com/vi/Qoz_RCgQCOE/maxresdefault.jpg" alt="Seodaemun Prison Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                        <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                            <span class="text-white text-4xl ml-2">▶</span>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent">
+                                        <p class="text-white font-bold text-xl">SEOUL: History & Remembrance</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
-                                <p class="text-white font-bold text-lg">서대문형무소 역사관</p>
-                            </div>
                         </div>
-                        <div class="mt-3 px-1">
-                            <h4 class="font-bold text-slate-800">DAY 2: 역사의 울림</h4>
-                            <p class="text-xs text-slate-500">독립운동가의 발자취를 찾아서</p>
+                        <div class="order-2">
+                            <div class="inline-block bg-slate-200 text-slate-800 px-3 py-1 rounded-full text-sm font-bold mb-4">Seoul History</div>
+                            <h3 class="text-3xl font-bold text-slate-900 mb-6">서대문형무소 & 현충원 <span class="text-lg font-normal text-gray-500">| 역사의 울림</span></h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                조국의 독립을 위해 헌신하신 선열들의 숨결이 깃든 곳입니다. 서대문형무소의 차가운 벽돌 속에 담긴 뜨거운 애국심을 느끼고, 현충원에서 감사의 마음을 전합니다.
+                            </p>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="font-bold mb-2">🕯️ 봉사 활동</h4>
+                                <p class="text-sm text-slate-600">국립서울현충원 묘역 정화 활동 및 참배</p>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Video 3: Hanam Smob -->
-                    <div class="bg-white p-3 rounded-2xl shadow-md border border-slate-200">
-                        <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'ezDViG1Kfws')">
-                            <img src="https://img.youtube.com/vi/ezDViG1Kfws/maxresdefault.jpg" alt="Smob Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
-                            <div class="absolute inset-0 flex items-center justify-center play-overlay">
-                                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
-                                    <span class="text-white text-2xl ml-1">▶</span>
+                    <!-- Spot 3: Hanam Activity -->
+                    <div class="grid lg:grid-cols-2 gap-10 items-center">
+                        <div class="order-2 lg:order-1">
+                            <div class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold mb-4">Hanam Activity</div>
+                            <h3 class="text-3xl font-bold text-slate-900 mb-6">하남 스몹 (Smob) <span class="text-lg font-normal text-gray-500">| 도전과 활력</span></h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                친구들과 함께 땀 흘리며 에너지를 발산하는 시간! 클라이밍, 트램폴린 등 다양한 스포츠 몬스터의 어트랙션을 통해 도전 정신을 기르고 스트레스를 날려버립니다.
+                            </p>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="font-bold mb-2">🧗 액티비티</h4>
+                                <p class="text-sm text-slate-600">스포츠 몬스터(Smob) 자유 이용권 체험</p>
+                            </div>
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <div class="bg-white p-3 rounded-2xl shadow-xl border border-slate-200">
+                                <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 cursor-pointer group" onclick="playVideo(this, 'U7cd8j7hhwc')">
+                                    <img src="https://img.youtube.com/vi/U7cd8j7hhwc/maxresdefault.jpg" alt="Smob Thumbnail" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity">
+                                    <div class="absolute inset-0 flex items-center justify-center play-overlay">
+                                        <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white play-icon">
+                                            <span class="text-white text-4xl ml-2">▶</span>
+                                        </div>
+                                    </div>
+                                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent">
+                                        <p class="text-white font-bold text-xl">HANAM: Dynamic Activity</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/90 to-transparent">
-                                <p class="text-white font-bold text-lg">하남 스몹 (스포츠몬스터)</p>
-                            </div>
-                        </div>
-                        <div class="mt-3 px-1">
-                            <h4 class="font-bold text-slate-800">DAY 3: 활력 충전</h4>
-                            <p class="text-xs text-slate-500">짜릿한 실내 액티비티 체험</p>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
@@ -273,14 +302,14 @@
         <!-- Timeline Section -->
         <section id="timeline" class="py-20 bg-white">
             <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">2박 3일 탐방 일정</h2>
-                <p class="text-center text-slate-500 text-sm mb-10">※ 현지 사정 및 날씨에 의하여 세부 일정은 변경될 수 있습니다.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">2박 3일 상세 일정</h2>
+                <p class="text-center text-slate-500 text-sm mb-10">※ 현지 사정 및 날씨에 의하여 변경될 수 있습니다.</p>
                 
                 <!-- Tab Navigation -->
                 <div class="max-w-4xl mx-auto bg-slate-50 rounded-t-2xl shadow-sm border-b overflow-hidden flex flex-wrap">
-                    <button class="tab-btn active flex-1 py-4 font-bold text-lg border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day1">DAY 1 (파주)</button>
-                    <button class="tab-btn flex-1 py-4 font-bold text-lg border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day2">DAY 2 (서울)</button>
-                    <button class="tab-btn flex-1 py-4 font-bold text-lg border-b-4 border-transparent hover:bg-slate-100 transition-colors text-indigo-700" data-tab="day3">DAY 3 (하남)</button>
+                    <button class="tab-btn active flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day1">DAY 1 (파주)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors" data-tab="day2">DAY 2 (서울)</button>
+                    <button class="tab-btn flex-1 py-4 font-bold text-sm md:text-base border-b-4 border-transparent hover:bg-slate-100 transition-colors text-blue-700" data-tab="day3">DAY 3 (하남)</button>
                 </div>
 
                 <!-- Tab Content -->
@@ -292,68 +321,19 @@
             </div>
         </section>
 
-        <!-- Pre-Travel & Safety Guide -->
-        <section id="pretravel" class="py-20 bg-slate-50">
+        <!-- Preparation & Personal Assistant -->
+        <section id="personal-assistant" class="py-20 bg-slate-50">
             <div class="container mx-auto px-4">
-                <div class="max-w-5xl mx-auto mb-12 text-center">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-3">준비사항 & 안전 가이드</h2>
-                    <p class="text-slate-500">안전하고 즐거운 캠프를 위해 꼭 확인해주세요.</p>
-                </div>
-
-                <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Meeting Point -->
-                    <div class="bg-red-50 rounded-xl border border-red-200 p-6 shadow-sm">
-                        <h3 class="text-lg font-bold mb-3 flex items-center text-red-700">
-                            🚩 집합 안내
-                        </h3>
-                        <div class="space-y-2">
-                            <p class="font-bold text-slate-800">일시: 2026.08.12 (수) 08:00</p>
-                            <p class="font-bold text-slate-800">장소: 정선 (상세장소 추후 공지)</p>
-                            <p class="text-sm text-red-600 mt-2">* 정시에 버스가 출발하오니 10분 전까지 도착해주세요.</p>
-                        </div>
-                    </div>
-
-                    <!-- Safety -->
-                    <div class="bg-blue-50 rounded-xl border border-blue-200 p-6 shadow-sm">
-                        <h3 class="text-lg font-bold mb-3 flex items-center text-blue-700">
-                            🚌 버스 안전 수칙
-                        </h3>
-                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
-                            <li>차량 이동 중 <strong>안전벨트 착용 필수</strong></li>
-                            <li>차내에서 뛰거나 큰 소리로 떠들지 않기</li>
-                            <li>멀미약은 출발 30분 전 미리 복용</li>
-                        </ul>
-                    </div>
-
-                    <!-- Packing -->
-                    <div class="bg-yellow-50 rounded-xl border border-yellow-200 p-6 shadow-sm">
-                        <h3 class="text-lg font-bold mb-3 flex items-center text-yellow-700">
-                            🎒 준비물 체크
-                        </h3>
-                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
-                            <li>개인 세면도구 (칫솔, 치약, 수건 등)</li>
-                            <li>편안한 복장 및 운동화 (많이 걷습니다)</li>
-                            <li>개인 상비약 (멀미약, 밴드 등)</li>
-                            <li>약간의 용돈 (간식비 등)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Personal Assistant Section -->
-        <section id="personal-assistant" class="py-20 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4"><i class="fa-solid fa-user-astronaut text-indigo-600"></i> 나만의 여행 비서</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4"><i class="fa-solid fa-clipboard-check text-emerald-600"></i> 준비물 & 노트</h2>
                 
-                <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto mt-10">
                     
                     <!-- 1. Smart Checklist -->
-                    <div id="checklist" class="bg-slate-50 p-6 rounded-2xl shadow-lg border border-slate-200">
+                    <div id="checklist" class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200">
                         <h3 class="text-xl font-bold mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-list-check text-emerald-600"></i> 준비물 체크리스트
+                            <i class="fa-solid fa-list-check text-emerald-600"></i> 국내 여행 체크리스트
                         </h3>
-                        <p class="text-sm text-slate-500 mb-6 border-b pb-4">빠진 물건이 없는지 출발 전 마지막으로 확인하세요.</p>
+                        <p class="text-sm text-slate-500 mb-6 border-b pb-4">출발 전 가방에 넣었는지 확인해보세요.</p>
                         
                         <div id="checklist-container" class="space-y-3 h-[400px] overflow-y-auto pr-2">
                             <!-- JS generates items -->
@@ -369,10 +349,9 @@
                             <i class="fa-solid fa-pen-to-square text-yellow-600"></i> MY 노트
                         </h3>
                         <div class="relative flex-grow">
-                            <!-- Yellow Pad Note -->
                             <textarea id="travel-memo" 
                                 class="notepad w-full h-[480px] p-6 text-lg text-slate-800 resize-none rounded-lg"
-                                placeholder="친구 연락처, 선생님 번호, 가져갈 간식 리스트 등을 적어두세요.&#10;인터넷이 안 터져도 내용은 저장되어 있습니다."></textarea>
+                                placeholder="자유롭게 메모하세요.&#10;예)&#10;- 버스 좌석 번호&#10;- 조별 미션 내용&#10;- 꼭 찍고 싶은 사진 장소"></textarea>
                             
                             <div id="save-status" class="absolute bottom-4 right-4 text-xs text-slate-500 bg-white/50 px-2 py-1 rounded">
                                 자동 저장 대기중...
@@ -384,42 +363,24 @@
             </div>
         </section>
 
-        <!-- Emergency Contact -->
-        <section id="emergency" class="py-20 bg-slate-100">
+        <!-- Contact -->
+        <section id="emergency" class="py-20 bg-white border-t">
             <div class="container mx-auto px-4 text-center">
                 <h2 class="text-2xl font-bold mb-8">비상 연락망</h2>
-                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- 긴급 상황 -->
-                    <div class="bg-white p-8 rounded-xl shadow-sm border border-red-100">
-                        <div class="bg-red-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <span class="text-3xl">🚨</span>
-                        </div>
-                        <h4 class="text-xl font-bold text-red-600 mb-2">긴급 신고</h4>
-                        <p class="text-slate-700 text-lg font-bold">경찰 112 / 소방 119</p>
+                <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-900 mb-2">투어메이커 총괄</h4>
+                        <p class="font-medium text-slate-700">이재명 대표</p>
+                        <a href="tel:01094437881" class="text-sm text-blue-600 font-bold">010-9443-7881</a>
                     </div>
-
-                    <!-- 투어메이커 담당자 (통합) -->
-                    <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-indigo-400 flex flex-col justify-center">
-                        <h4 class="text-xl font-bold text-indigo-800 mb-6 pb-2 border-b border-indigo-100">투어메이커 담당자</h4>
-                        
-                        <div class="flex flex-col md:flex-row justify-around gap-6">
-                            <!-- 총괄 -->
-                            <div>
-                                <p class="text-sm text-slate-500 font-bold mb-1">총괄</p>
-                                <p class="text-lg font-bold text-slate-900">이재명 대표</p>
-                                <a href="tel:01094437881" class="text-blue-600 font-bold hover:underline">010-9443-7881</a>
-                            </div>
-                            
-                            <!-- 구분선 (모바일 제외) -->
-                            <div class="hidden md:block w-px bg-slate-200"></div>
-
-                            <!-- 실무 -->
-                            <div>
-                                <p class="text-sm text-slate-500 font-bold mb-1">실무</p>
-                                <p class="text-lg font-bold text-slate-900">조혁 이사</p>
-                                <a href="tel:01042494026" class="text-blue-600 font-bold hover:underline">010-4249-4026</a>
-                            </div>
-                        </div>
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-900 mb-2">실무 담당</h4>
+                        <p class="font-medium text-slate-700">조혁 이사</p>
+                        <a href="tel:01042494026" class="text-sm text-blue-600 font-bold">010-4249-4026</a>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-red-600 mb-2">긴급 상황</h4>
+                        <p class="text-slate-700">경찰 112 / 소방 119</p>
                     </div>
                 </div>
             </div>
@@ -430,28 +391,13 @@
     <!-- Footer -->
     <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
         <div class="container mx-auto px-4 text-center">
-            <!-- Logo Link -->
-            <div class="mb-8 flex flex-col items-center">
-                <a href="http://www.tourmaker.co.kr" target="_blank" class="hover:opacity-80 transition-opacity" title="투어메이커 홈페이지 바로가기">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Footer Logo" class="h-12 md:h-14 w-auto mb-4">
-                </a>
-                <a href="http://www.tourmaker.co.kr" target="_blank" class="inline-block border border-slate-600 text-slate-300 px-4 py-1 rounded-full text-xs hover:bg-slate-800 transition-colors">
-                    공식 홈페이지 방문하기 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                </a>
+            <div class="mb-6 flex justify-center">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker Footer Logo" class="h-10 md:h-12 w-auto opacity-80 hover:opacity-100 transition-opacity">
             </div>
             
-            <p class="mb-2 font-medium text-slate-300">신동 다함께돌봄센터의 소중한 추억을 함께 만듭니다.</p>
-            <p class="text-sm text-slate-600 mb-6">&copy; 2026 Tourmaker. All Rights Reserved.</p>
-
-            <!-- Staff Info in Footer (Simple) -->
-            <div class="text-xs text-slate-600 border-t border-slate-800 pt-6 max-w-lg mx-auto">
-                <div class="flex justify-center gap-4 mb-1">
-                    <span><strong>총괄:</strong> 이재명 대표</span>
-                    <span class="text-slate-700">|</span>
-                    <span><strong>실무:</strong> 조혁 이사</span>
-                </div>
-                <p>강원도 정선군 고한읍 고한로 51</p>
-            </div>
+            <p class="mb-4 font-medium text-slate-300">투어메이커는 신동 다함께돌봄센터의 안전하고 유익한 여행을 응원합니다.</p>
+            <a href="http://tourmaker.kr" target="_blank" class="text-emerald-500 hover:text-emerald-400 font-bold text-lg inline-block mb-4 transition-colors">www.tourmaker.kr</a>
+            <p class="text-sm text-slate-600">&copy; 2026 Tourmaker. All Rights Reserved.</p>
         </div>
     </footer>
 
@@ -466,24 +412,23 @@
             iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
             iframe.allowFullscreen = true;
             
-            // Clear current content and add iframe
             element.innerHTML = '';
             element.appendChild(iframe);
-            element.classList.remove('cursor-pointer', 'group'); // Remove hover effects
+            element.classList.remove('cursor-pointer', 'group');
         }
 
         document.addEventListener('DOMContentLoaded', function () {
             
-            // 0. D-Day Counter Logic
+            // ---------------------------------------------------------
+            // 0. D-Day Counter (Target: 2026-08-12)
+            // ---------------------------------------------------------
             const dDayBadge = document.getElementById('d-day-badge');
             const today = new Date();
             today.setHours(0,0,0,0);
 
-            // 출발일: 2026년 8월 12일
             const startDate = new Date('2026-08-12T00:00:00');
             startDate.setHours(0,0,0,0);
             
-            // 종료일: 2026년 8월 14일
             const endDate = new Date('2026-08-14T00:00:00');
             endDate.setHours(0,0,0,0);
 
@@ -493,82 +438,73 @@
                 dDayBadge.classList.add('bg-emerald-600', 'animate-pulse');
             } else if (today <= endDate) {
                 const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
-                dDayBadge.innerText = `여행 ${diff}일차`;
+                dDayBadge.innerText = `캠프 ${diff}일차`;
                 dDayBadge.classList.remove('bg-emerald-600', 'animate-pulse');
-                dDayBadge.classList.add('bg-orange-600', 'animate-bounce');
+                dDayBadge.classList.add('bg-blue-600', 'animate-bounce');
             } else {
-                dDayBadge.innerHTML = `여행 종료`;
-                dDayBadge.classList.remove('bg-emerald-600', 'animate-pulse');
-                dDayBadge.classList.add('bg-slate-600');
+                dDayBadge.innerHTML = `캠프 종료`;
+                dDayBadge.classList.remove('bg-emerald-600', 'animate-pulse', 'rounded-full');
+                dDayBadge.classList.add('bg-slate-600', 'rounded-lg', 'px-3');
             }
 
+            // ---------------------------------------------------------
             // 1. My Yellow Note (Auto-save)
+            // ---------------------------------------------------------
             const memoArea = document.getElementById('travel-memo');
             const saveStatus = document.getElementById('save-status');
             
-            const savedMemo = localStorage.getItem('tourmaker_memo_sindong');
+            const savedMemo = localStorage.getItem('shindong_camp_memo_v1');
             if (savedMemo) {
                 memoArea.value = savedMemo;
             }
 
             memoArea.addEventListener('input', function() {
-                localStorage.setItem('tourmaker_memo_sindong', this.value);
+                localStorage.setItem('shindong_camp_memo_v1', this.value);
                 saveStatus.innerText = "저장됨 " + new Date().toLocaleTimeString();
                 saveStatus.classList.add('text-green-600');
                 setTimeout(() => saveStatus.classList.remove('text-green-600'), 1000);
             });
 
-            // 2. Navigation Active Scroll Spy
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(link => {
-                            link.classList.remove('active', 'text-emerald-600', 'border-emerald-600');
-                            if (link.getAttribute('href').substring(1) === entry.target.id) {
-                                link.classList.add('active', 'text-emerald-600', 'border-emerald-600');
-                            }
-                        });
-                    }
-                });
-            }, { threshold: 0.15 });
-            sections.forEach(section => observer.observe(section));
-            
-            // 3. Schedule Data
+            // ---------------------------------------------------------
+            // 2. Schedule Data (Based on PDF)
+            // ---------------------------------------------------------
             const scheduleData = {
                 day1: {
                     title: 'DAY 1: 8월 12일 (수) - 평화의 시작 (파주)',
                     items: [
-                        { time: '08:00', desc: '<span class="text-red-600 font-bold">정선 출발</span> (집합장소 확인)', icon: '🚌' },
+                        { time: '08:00', desc: '<span class="text-red-600 font-bold">정선 출발</span>', icon: '🚌' },
                         { time: '오전', desc: '파주로 이동', icon: '🛣️' },
-                        { time: '오후', desc: '<strong class="text-slate-800">임진각 평화누리공원</strong><br><span class="text-sm text-slate-600">바람개비 언덕 미션 활동</span>', icon: '🕊️' },
-                        { time: '오후', desc: '<strong class="text-slate-800">DMZ 철책선 탐방</strong><br><span class="text-sm text-slate-600">분단의 현장 체험 및 해설</span>', icon: '🚧' },
-                        { time: '숙박', desc: '숙소 이동 (서울/고양)', icon: '🏨' },
+                        { time: '오후', desc: '<strong class="text-emerald-700">임진각 평화누리공원</strong><br><span class="text-sm text-slate-600">바람개비 언덕 미션 활동</span>', icon: '🕊️' },
+                        { time: '오후', desc: '<strong class="text-slate-800">DMZ 철책선 탐방</strong><br><span class="text-sm text-slate-600">분단의 현장 체험 & 전문 해설</span>', icon: '🚧' },
+                        { time: '석식', desc: '맛있는 저녁 식사', icon: '🍚' },
+                        { time: '숙박', desc: '서울/고양 인근 숙소 이동 및 휴식', icon: '🏨' },
                     ]
                 },
                 day2: {
                     title: 'DAY 2: 8월 13일 (목) - 역사의 울림 (서울)',
                     items: [
-                        { time: '오전', desc: '<strong class="text-slate-800">국립서울현충원</strong><br><span class="text-sm text-slate-600">참배 및 묘역 정화 봉사</span>', icon: '🇰🇷' },
-                        { time: '오후', desc: '<strong class="text-slate-800">서대문형무소 역사관</strong><br><span class="text-sm text-slate-600">독립운동가 발자취 찾기 미션</span>', icon: '⛓️' },
+                        { time: '오전', desc: '<strong class="text-slate-800">국립서울현충원</strong><br><span class="text-sm text-slate-600">참배 및 묘역 정화 봉사 활동</span>', icon: '🇰🇷' },
+                        { time: '중식', desc: '점심 식사', icon: '🍱' },
+                        { time: '오후', desc: '<strong class="text-slate-800">서대문형무소 역사관</strong><br><span class="text-sm text-slate-600">독립운동가 발자취 찾기 미션</span>', icon: '🧱' },
                         { time: '오후', desc: '<strong class="text-slate-800">전쟁기념관 (용산)</strong> 탐방', icon: '🎖️' },
-                        { time: '숙박', desc: '숙소 이동 (서울/고양)', icon: '🏨' },
+                        { time: '석식', desc: '저녁 식사', icon: '🍚' },
+                        { time: '숙박', desc: '숙소 휴식', icon: '🏨' },
                     ]
                 },
                 day3: {
                     title: 'DAY 3: 8월 14일 (금) - 활력 충전 (하남)',
                     items: [
                         { time: '오전', desc: '숙소 체크아웃 및 이동', icon: '🚌' },
-                        { time: '10:00', desc: '<strong class="text-indigo-700">하남 스타필드 \'스몹\'</strong><br><span class="text-sm text-slate-600">스포츠 몬스터 액티비티 체험</span>', icon: '⚡' },
-                        { time: '중식', desc: '맛있는 점심 식사', icon: '🍚' },
-                        { time: '14:00', desc: '정선으로 안전 귀가 출발', icon: '🏠' },
+                        { time: '오전', desc: '<strong class="text-blue-700">하남 스타필드 \'스몹\' (구 스포츠몬스터)</strong><br><span class="text-sm text-slate-600">신나는 액티비티 체험 & 자유시간</span>', icon: '🧗' },
+                        { time: '중식', desc: '점심 식사 및 해산식', icon: '🍔' },
+                        { time: '14:00', desc: '<span class="text-red-600 font-bold">정선으로 출발 (안전 귀가)</span>', icon: '🏠' },
                     ]
                 }
             };
 
-            // 4. Render Schedule Tabs
+            // ---------------------------------------------------------
+            // 3. Render Schedule Tabs
+            // ---------------------------------------------------------
             const tabsContainer = document.getElementById('tabs-content');
             const tabButtons = document.querySelectorAll('.tab-btn');
 
@@ -597,12 +533,48 @@
                 });
             });
 
-            // Initial Render
             renderTabContent('day1');
 
-            // 5. Checklist Logic
+            // ---------------------------------------------------------
+            // 4. Domestic Travel Checklist
+            // ---------------------------------------------------------
             const checklistContainer = document.getElementById('checklist-container');
             const checklistItems = [
-                { id: 'clothes', text: '여벌 옷 (편안한 복장)' },
-                { id: 'shoes', text: '운동화 (많이 걷습니다)' },
-                { id: 'toiletries', text: '세면도구
+                { id: 'id_card', text: '신분증 (청소년증/학생증)' },
+                { id: 'wear', text: '편안한 운동화 (많이 걷습니다)' },
+                { id: 'clothes', text: '여벌 옷 & 잠옷' },
+                { id: 'water', text: '개인 물통 (텀블러)' },
+                { id: 'meds', text: '개인 상비약 (멀미약 등)' },
+                { id: 'toiletries', text: '세면도구 (칫솔, 치약, 수건)' },
+                { id: 'bag', text: '활동용 작은 가방 (힙색/백팩)' },
+                { id: 'hat', text: '모자/선글라스 (야외 활동용)' },
+                { id: 'charger', text: '휴대전화 충전기' },
+                { id: 'mask', text: '여분 마스크' }
+            ];
+
+            checklistItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center p-3 bg-slate-50 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors shadow-sm';
+                div.innerHTML = `
+                    <input type="checkbox" id="${item.id}" class="h-5 w-5 text-emerald-600 rounded border-gray-300 focus:ring-emerald-500 cursor-pointer">
+                    <label for="${item.id}" class="ml-3 text-slate-700 font-medium cursor-pointer flex-grow select-none">${item.text}</label>
+                `;
+                checklistContainer.appendChild(div);
+                
+                const checkbox = div.querySelector('input');
+                checkbox.checked = localStorage.getItem('shindong_check_' + item.id) === 'true';
+                checkbox.addEventListener('change', (e) => localStorage.setItem('shindong_check_' + item.id, e.target.checked));
+            });
+
+            window.resetChecklist = function() {
+                if(confirm('체크리스트를 초기화 하시겠습니까?')) {
+                    checklistItems.forEach(item => {
+                        localStorage.removeItem('shindong_check_' + item.id);
+                        document.getElementById(item.id).checked = false;
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
